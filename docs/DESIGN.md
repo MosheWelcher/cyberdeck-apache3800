@@ -21,7 +21,7 @@ Coordinates: mm, origin at the centre of the case opening, **−Y = front
 | Printing | **owner has no 3D printer** — order from a print service (material/service not chosen) | tile limit `bed = [256, 256]` → lid panel split into 2 × 2 tiles |
 | Base plate | **flat 1/8" 5052 aluminium**, one piece, cut by **SendCutSend** from `cut/base_plate.step` / `.dxf`; **raw finish** (no paint/anodize/powder coat); 1:1 Cricut mock-up from `cut/base_plate.svg` first | owner's choice 2026-10-30; printed faceplate archived |
 | Computers | **Raspberry Pi 2B + Pi Zero 2 W + Pico W** (all 5 V, micro-USB power) | owner 2026-10-30; **Zero 2 W = SDR node** (plan 2026-10-30, §1.1); Pi 2B = main console; Pico W = power/shutdown helper (DIY pack) |
-| Battery | **4 × Samsung 50E 21700, 1S4P (parallel), in a cell holder** (no spot welding); maybe 6 later. ~59 Wh at 5 V → ~6 h typical | owner 2026-10-30; power board not chosen; **don't design the bay without asking** |
+| Battery | **4 × 58E 21700 (bought 2026-12-03; assumed Samsung INR21700-58E — confirm brand), 1S4P (parallel), in a cell holder** (no spot welding). ~64 Wh at 5 V → ~6.5 h typical | owner 2026-12-03 (was 50E); power board not chosen; **don't design the bay without asking** |
 | I/O boards / hub | **not chosen** | don't assume; ask |
 | SDR | **RTL-SDR Blog V4** on the Zero 2 W, antenna on an SMA bulkhead in the plate | owner plan 2026-10-30 |
 
@@ -480,6 +480,19 @@ All 2026-10-05.
   bulkhead hole** (6.5 mm, `sma` at (90, 106)) to the plate. Flagged: one
   dongle can only run one decoder at a time; power closer to 0.7–0.8 A than
   0.5 A; Wi-Fi under the aluminium plate.
+- **2026-12-03 — cells bought: 4 × 58E (owner).** Replaces the 50E plan.
+  "58E" is ambiguous: **Samsung INR21700-58E** (5330 mAh min, 10.7 A
+  continuous, retailer/nkon data) or **EVE 58E** (~5700 mAh, 16.8 A) —
+  assumed Samsung, owner to confirm from the wrap. Samsung: 4 cells ≈ 76.8 Wh
+  nominal → **~64 Wh at 5 V** → ~7.5 h at 8.5 W, **~6.5 h at 10 W**, ~4.3 h
+  at 15 W (EVE ≈ +8 %). Per-cell peak ~1.5 A, far under rating. Airline:
+  4 cells fine; 5 Samsung ≈ 96 Wh (under 100 Wh); 6 is over (and 5 EVE is
+  over too). Power-system parts still to choose — shopping list given to
+  the owner: cell-balancing charger (bring all 4 to the same full voltage
+  before wiring in parallel), 4 × 21700 holder, 1S BMS ≥ 10 A, inline fuse
+  + main switch, USB-C 1S charger (pass-through/power-path preferred),
+  5 V boost ≥ 5 A (or a ~3 A power-bank board + feed the monitor from its
+  own PD), short thick cables, USB-C power meter.
 - **Deck height in inches** (owner's request, 2026-10-30, to help mounting
   the brackets): `base_panel_drop_in = 5/8` in `config.scad`, converted to mm
   (`base_panel_drop`) for the models; everything else stays mm. 16 → 15.875 mm
