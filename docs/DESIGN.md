@@ -488,8 +488,10 @@ All 2026-10-05.
   at 15 W (EVE ≈ +8 %). Per-cell peak ~1.5 A, far under rating. Airline:
   4 cells fine; 5 Samsung ≈ 96 Wh (under 100 Wh); 6 is over (and 5 EVE is
   over too). Power-system parts still to choose — shopping list given to
-  the owner: cell-balancing charger (bring all 4 to the same full voltage
-  before wiring in parallel), 4 × 21700 holder, 1S BMS ≥ 10 A, inline fuse
+  the owner: multimeter — check all 4 cells are within ~0.1 V before wiring
+  in parallel (cell-to-cell current ≈ ΔV / ~0.05 Ω, so 0.5 V ≈ 10 A); if one
+  is further off, equalize through a ~10 Ω ≥ 2 W resistor for a few hours
+  (owner declined a standalone charger, 2026-12-03); 4 × 21700 holder, 1S BMS ≥ 10 A, inline fuse
   + main switch, USB-C 1S charger (pass-through/power-path preferred),
   5 V boost ≥ 5 A (or a ~3 A power-bank board + feed the monitor from its
   own PD), short thick cables, USB-C power meter.
