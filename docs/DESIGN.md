@@ -21,7 +21,7 @@ Coordinates: mm, origin at the centre of the case opening, **−Y = front
 | Printing | **owner has no 3D printer** — order from a print service (material/service not chosen) | tile limit `bed = [256, 256]` → lid panel split into 2 × 2 tiles |
 | Base plate | **flat 1/8" 5052 aluminium**, one piece, cut by **SendCutSend** from `cut/base_plate.step` / `.dxf`; **raw finish** (no paint/anodize/powder coat); 1:1 Cricut mock-up from `cut/base_plate.svg` first | owner's choice 2026-10-30; printed faceplate archived |
 | Computers | **Raspberry Pi 2B + Pi Zero 2 W + Pico W** (all 5 V, micro-USB power) | owner 2026-10-30; **Zero 2 W = SDR node** (plan 2026-10-30, §1.1); Pi 2B = main console; Pico W = power/shutdown helper (DIY pack) |
-| Battery | **4 × 58E 21700 (bought 2026-12-03; assumed Samsung INR21700-58E — confirm brand), 1S4P (parallel), in a cell holder** (no spot welding). ~64 Wh at 5 V → ~6.5 h typical | owner 2026-12-03 (was 50E); power board not chosen; **don't design the bay without asking** |
+| Battery | **4 × 58E 21700 (bought 2026-12-03; assumed Samsung INR21700-58E — confirm brand), 4S1P (series, 12–16.8 V), in a cell holder** (fast USB-C PD charging) (no spot welding). ~68 Wh at 5 V → ~7 h typical; ~1.5–2 h charge on a 65 W PD charger | owner 2026-12-03 (was 50E, 1S4P); power boards not chosen; **don't design the bay without asking** |
 | I/O boards / hub | **not chosen** | don't assume; ask |
 | SDR | **RTL-SDR Blog V4** on the Zero 2 W, antenna on an SMA bulkhead in the plate | owner plan 2026-10-30 |
 
@@ -318,10 +318,11 @@ with `lid_split_x/y`, `base_split_x/y` lists).
    shell is ≤ ~355 mm wide, end-wall posts and short-edge clips could return.
 2. ~~K400 end-bracket clearance~~ — gone: keyboard now sits on top of the plate.
 3. **Internals** — computers chosen (Pi 2B, Zero 2 W, Pico W) and battery
-   cells chosen (4 × 21700 parallel, holder) — see the decision log
-   2026-10-30. Zero 2 W role planned (SDR node, §1.1 — choose how the one dongle is shared). Still open: Pi 2B / Pico W details; the battery/power board (1S
-   protection, USB-C charge to match the Adafruit 4218, 5 V ≥ 5 A out,
-   pass-through); HDMI switch (Pi 2B full HDMI + Zero mini-HDMI → the VILVA's
+   cells chosen (4 × 21700 in series = 4S, holder) — see the decision log
+   2026-10-30. Zero 2 W role planned (SDR node, §1.1 — choose how the one dongle is shared). Still open: Pi 2B / Pico W details; the battery/power boards (4S
+   balancing BMS, 4S USB-C PD charge board — PD in ~60 W, pass-through, maybe PD
+   out — buck 5 V ≥ 5 A out; check the Adafruit 4218 extension is rated
+   20 V / ≥ 3 A for PD charging); HDMI switch (Pi 2B full HDMI + Zero mini-HDMI → the VILVA's
    one mini-HDMI); keyboard receiver sharing (USB switch?); cable routing
    between lid and base; hub. Ports/vent positions follow from this. Ask
    before designing the battery bay or the new bracket/access scheme.
@@ -496,6 +497,21 @@ All 2026-10-05.
   + main switch, USB-C 1S charger (pass-through/power-path preferred),
   5 V boost ≥ 5 A (or a ~3 A power-bank board + feed the monitor from its
   own PD), short thick cables, USB-C power meter.
+- **2026-12-03 — pack wiring changed to 4S (owner: "go with 4S").** Reason:
+  fastest charging. 1S chargers top out ~3–5 A (~12–20 W in → 4–7 h);
+  4S + USB-C PD board + 65 W charger → ~45–55 W in → **~1.5–2 h** (check the
+  58E's max charge rate on Samsung's datasheet; ~0.5–0.7C typical for this
+  class). Also gives easy high-power PD out (≤ 65–100 W) and replaces the
+  5 V 5 A boost with a common, efficient buck (~92 %): ~74 Wh to 3.0 V/cell
+  → **~68 Wh at 5 V** → ~7 h at 10 W, ~4.5 h at 15 W; ~1.3 A in the wires.
+  Accepted costs: 4S balancing BMS with a wire per cell; 4S PD charge board
+  (e.g. IP2368-class); cells only in groups of 4 (8 = 4S2P ≈ 154 Wh, over
+  the 100 Wh airline limit); 5 V USB chargers won't charge it. Still match
+  all 4 cells (multimeter, resistor method above) before building — the
+  BMS balances only slowly. Supersedes the 1S shopping list in the entry
+  above. New list: multimeter, 4-cell 21700 holder (series), 4S balancing
+  BMS ≥ 10 A, inline fuse + main switch, 4S USB-C PD charge board,
+  12–17 V → 5 V ≥ 5 A buck, thick short 5 V cables, USB-C power meter.
 - **Deck height in inches** (owner's request, 2026-10-30, to help mounting
   the brackets): `base_panel_drop_in = 5/8` in `config.scad`, converted to mm
   (`base_panel_drop`) for the models; everything else stays mm. 16 → 15.875 mm
