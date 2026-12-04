@@ -490,7 +490,8 @@ All 2026-10-05.
   over too). Power-system parts still to choose — shopping list given to
   the owner: multimeter — check all 4 cells are within ~0.1 V before wiring
   in parallel (cell-to-cell current ≈ ΔV / ~0.05 Ω, so 0.5 V ≈ 10 A); if one
-  is further off, equalize through a ~10 Ω ≥ 2 W resistor for a few hours
+  is further off, equalize + to + through a ~1–2 Ω ≥ 2 W resistor (− to −
+  direct wire; 10 Ω is too slow), hours to overnight, until within 0.05 V
   (owner declined a standalone charger, 2026-12-03); 4 × 21700 holder, 1S BMS ≥ 10 A, inline fuse
   + main switch, USB-C 1S charger (pass-through/power-path preferred),
   5 V boost ≥ 5 A (or a ~3 A power-bank board + feed the monitor from its
